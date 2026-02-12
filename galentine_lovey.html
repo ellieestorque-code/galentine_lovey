@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hi Loveeyyy 💜</title>
+<style>
+body {
+  background: linear-gradient(to bottom, #c77dff, #9d4edd);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding-top: 80px;
+  color: white;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background-color: #ffb703;
+  color: black;
+}
+
+#no {
+  background-color: white;
+  color: purple;
+  position: absolute;
+}
+
+#final {
+  display: none;
+  font-size: 22px;
+}
+
+#secret {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  color: yellow;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Hi Loveeyyy 💜</h1>
+<p id="message">Will you be my Galentine? 🥺</p>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+
+<div id="final">
+  <h2>Awww, my bestie Lovey loves me so much 💖</h2>
+  <p>Who needs a romantic Valentine when I have a best friend like you.  
+  I love you, my favorite person in the world 🥹💜</p>
+
+  <!-- Photo -->
+  <img src="https://drive.google.com/uc?export=view&id=1Y6pjXfrzNpNJr_oxAxKbMknay2S-fgrU" width="250" style="border-radius:20px; border:5px solid white;"><br><br>
+
+  <!-- Taylor Swift Daylight -->
+  <iframe width="300" height="170" 
+  src="https://www.youtube.com/embed/u9raS7-NisU?autoplay=1&playlist=u9raS7-NisU" 
+  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+  <br><br>
+  <button onclick="showSecret()">Click for a secret message 👀</button>
+  <p id="secret">Sa relasyon na lang tayo ng iba masaya hahaha 😂</p>
+</div>
+
+<script>
+let step = 0;
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const question = document.getElementById("question");
+const message = document.getElementById("message");
+const finalDiv = document.getElementById("final");
+
+yesBtn.onclick = () => {
+  step++;
+
+  if (step == 1) {
+    question.innerHTML = "Are you sure, Lovey? 🤔";
+    message.innerHTML = "";
+  }
+  else if (step == 2) {
+    question.innerHTML = "Are you positive?? 😏";
+  }
+  else if (step == 3) {
+    question.style.display = "none";
+    message.style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    finalDiv.style.display = "block";
+  }
+};
+
+// NO button runs away
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 400 + "px";
+  noBtn.style.top = Math.random() * 300 + "px";
+});
+
+// Show secret message
+function showSecret() {
+  document.getElementById("secret").style.display = "block";
+}
+</script>
+
+</body>
+</html>
